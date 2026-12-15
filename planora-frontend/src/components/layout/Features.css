@@ -1,0 +1,350 @@
+
+/* ========================================
+   PLANORA - FEATURES SECTION
+======================================== */
+
+.features-section {
+  position: relative;
+  width: 100%;
+  padding: 110px 0 100px;
+
+  background: #E9DDCA;
+  overflow: hidden;
+}
+
+.features-container {
+  width: min(1200px, 90%);
+  margin: 0 auto;
+}
+
+/* ========================================
+   SECTION HEADING
+======================================== */
+
+.features-heading {
+  max-width: 760px;
+  margin: 0 auto 65px;
+  text-align: center;
+}
+
+.features-label {
+  display: inline-block;
+
+  color: #99877D;
+
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+
+  margin-bottom: 20px;
+}
+
+.features-heading h2 {
+  color: #26152F;
+
+  font-family: 'Playfair Display', serif;
+
+  font-size: clamp(36px, 5vw, 54px);
+  line-height: 1.2;
+
+  margin-bottom: 22px;
+}
+
+.features-heading h2 span {
+  display: block;
+  color: #8A6840;
+}
+
+.features-heading p {
+  max-width: 650px;
+  margin: 0 auto;
+
+  color: #6F625C;
+
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* ========================================
+   FEATURES GRID
+======================================== */
+
+.features-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 25px;
+}
+
+/* ========================================
+   FEATURE CARD
+======================================== */
+
+.feature-card {
+  position: relative;
+
+  min-height: 290px;
+  padding: 30px 27px;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #F7F1E8;
+
+  border: 1px solid rgba(153, 135, 125, 0.25);
+  border-radius: 12px;
+
+  overflow: hidden;
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+
+  border-color: rgba(198, 161, 91, 0.8);
+
+  box-shadow: 0 18px 40px rgba(38, 21, 47, 0.12);
+}
+
+/* ========================================
+   CARD TOP
+======================================== */
+
+.feature-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 25px;
+}
+
+.feature-number {
+  color: #99877D;
+
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.feature-icon {
+  width: 58px;
+  height: 58px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #C6A15B;
+
+  background: rgba(198, 161, 91, 0.13);
+
+  border: 1px solid rgba(198, 161, 91, 0.3);
+  border-radius: 12px;
+
+  transition: all 0.35s ease;
+}
+
+.feature-card:hover .feature-icon {
+  color: #E9DDCA;
+  background: #26152F;
+
+  transform: rotate(-5deg);
+}
+
+.feature-arrow {
+  color: #99877D;
+
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.feature-card:hover .feature-arrow {
+  color: #C6A15B;
+  transform: translate(3px, -3px);
+}
+
+/* ========================================
+   FEATURE TAG
+======================================== */
+
+.feature-tag {
+  align-self: flex-start;
+
+  color: #727653;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+
+  margin-bottom: 12px;
+}
+
+/* ========================================
+   FEATURE TITLE
+======================================== */
+
+.feature-card h3 {
+  color: #26152F;
+
+  font-family: 'Playfair Display', serif;
+
+  font-size: 21px;
+  line-height: 1.4;
+
+  margin-bottom: 13px;
+}
+
+/* ========================================
+   FEATURE DESCRIPTION
+======================================== */
+
+.feature-card p {
+  color: #766B64;
+
+  font-size: 14px;
+  line-height: 1.8;
+
+  margin-bottom: 25px;
+}
+
+/* ========================================
+   BOTTOM GOLD LINE
+======================================== */
+
+.feature-card-line {
+  width: 38px;
+  height: 3px;
+
+  margin-top: auto;
+
+  background: #C6A15B;
+  border-radius: 5px;
+
+  transition: width 0.35s ease;
+}
+
+.feature-card:hover .feature-card-line {
+  width: 75px;
+}
+
+/* ========================================
+   BOTTOM MESSAGE
+======================================== */
+
+.features-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 22px;
+
+  margin-top: 65px;
+}
+
+.features-bottom p {
+  color: #99877D;
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+
+  text-align: center;
+}
+
+.features-bottom-line {
+  width: 55px;
+  height: 1px;
+
+  background: rgba(198, 161, 91, 0.7);
+}
+
+/* ========================================
+   TABLET RESPONSIVE
+======================================== */
+
+@media (max-width: 1024px) {
+
+  .features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .features-section {
+    padding: 90px 0;
+  }
+
+}
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+
+  .features-section {
+    padding: 75px 0;
+  }
+
+  .features-heading {
+    margin-bottom: 45px;
+  }
+
+  .features-heading h2 {
+    font-size: clamp(32px, 8vw, 42px);
+  }
+
+  .features-heading p {
+    font-size: 14px;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .feature-card {
+    min-height: 260px;
+    padding: 25px 23px;
+  }
+
+  .features-bottom {
+    gap: 12px;
+    margin-top: 45px;
+  }
+
+  .features-bottom p {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .features-bottom-line {
+    width: 25px;
+  }
+
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .feature-card,
+  .feature-icon,
+  .feature-arrow,
+  .feature-card-line {
+    transition: none;
+  }
+
+  .feature-card:hover {
+    transform: none;
+  }
+
+}

@@ -1,0 +1,821 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+  --planora-violet: #26152f;
+  --planora-plum: #482b50;
+  --planora-gold: #c6a15b;
+  --planora-olive: #727653;
+  --planora-sand: #e9ddca;
+  --planora-rose: #b98291;
+  --planora-taupe: #99877d;
+  --report-paper: #fffdfa;
+  --report-border: #e5dbcf;
+}
+
+* { box-sizing: border-box; }
+
+.reports-page {
+  min-height: 100vh;
+  background: #f5f0e9;
+  color: var(--planora-violet);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.reports-header {
+  min-height: 76px;
+  padding: 0 5.5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  background: var(--planora-violet);
+  color: var(--planora-sand);
+}
+
+.reports-brand { display: flex; align-items: center; gap: 11px; font-weight: 700; letter-spacing: 1.5px; white-space: nowrap; }
+.reports-brand > span:last-child { display: grid; gap: 2px; }
+.reports-brand small { color: var(--planora-gold); font-size: 9px; letter-spacing: 2px; }
+.reports-brand-mark {
+  width: 36px; height: 36px; display: grid; place-items: center;
+  border: 1px solid var(--planora-gold); color: var(--planora-gold);
+  font-family: 'Playfair Display', serif; font-size: 22px;
+}
+.reports-nav { display: flex; align-items: center; gap: 23px; flex-wrap: wrap; }
+.reports-nav a { color: var(--planora-sand); text-decoration: none; font-size: 12px; transition: color .2s; }
+.reports-nav a:hover, .reports-nav a.active { color: var(--planora-gold); }
+
+.reports-container { width: min(1180px, 90%); margin: 0 auto; padding: 48px 0 30px; }
+.reports-page-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 30px; }
+.reports-eyebrow { color: var(--planora-taupe); font-size: 10px; font-weight: 700; letter-spacing: 2px; }
+.reports-page-heading h1 { margin: 8px 0 7px; font-family: 'Playfair Display', serif; font-size: clamp(32px, 4vw, 43px); font-weight: 600; }
+.reports-page-heading p { margin: 0; color: #766b72; font-size: 14px; }
+.reports-heading-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.reports-back-button, .reports-print-button {
+  min-height: 42px; padding: 0 15px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border-radius: 7px; font: 600 12px 'DM Sans', sans-serif; text-decoration: none; cursor: pointer;
+}
+.reports-back-button { color: var(--planora-plum); border: 1px solid #cfc1b5; background: transparent; }
+.reports-print-button { color: var(--planora-violet); border: 1px solid var(--planora-gold); background: var(--planora-gold); }
+
+.reports-overview { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; margin-bottom: 22px; }
+.reports-overview-card {
+  min-width: 0; display: flex; align-items: center; gap: 13px; padding: 19px 16px;
+  background: var(--report-paper); border: 1px solid var(--report-border); border-radius: 11px;
+  box-shadow: 0 5px 18px #26152f08;
+}
+.overview-icon { width: 39px; height: 39px; flex: 0 0 39px; display: grid; place-items: center; border-radius: 9px; background: #f0e8dc; color: #725b3d; }
+.reports-overview-card div { min-width: 0; display: grid; gap: 5px; }
+.reports-overview-card small { color: var(--planora-taupe); font-size: 10px; }
+.reports-overview-card strong { overflow-wrap: anywhere; color: #38253d; font-size: 13px; line-height: 1.4; }
+
+.report-section {
+  margin: 17px 0; padding: 24px 25px; background: var(--report-paper); border: 1px solid var(--report-border);
+  border-radius: 12px; box-shadow: 0 5px 18px #26152f08;
+}
+.report-section-heading { display: flex; align-items: center; gap: 13px; margin-bottom: 21px; }
+.report-section-icon { width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center; border-radius: 10px; background: #f0e8dc; color: #725b3d; }
+.report-section-title { flex: 1; min-width: 0; }
+.report-section-title h2 { margin: 0 0 4px; color: #35233b; font-family: 'Playfair Display', serif; font-size: 20px; }
+.report-section-title p { margin: 0; color: #8b7e7d; font-size: 11px; line-height: 1.5; }
+.report-status { display: inline-flex; align-items: center; gap: 5px; padding: 6px 9px; border-radius: 30px; font-size: 10px; white-space: nowrap; }
+.report-status.available { color: #53633e; background: #edf0e7; }
+.report-status.pending { color: #8a6b38; background: #f6efe1; }
+
+.report-detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+.report-detail {
+  min-width: 0; display: grid; gap: 6px; padding: 13px 14px;
+  border: 1px solid #eee6dc; border-radius: 8px; background: #fdfaf6;
+}
+.report-detail-wide { grid-column: 1 / -1; }
+.report-detail > span, .report-finance-highlights span {
+  color: var(--planora-taupe); font-size: 10px; text-transform: uppercase; letter-spacing: .7px;
+}
+.report-detail > strong { color: #38253d; font-size: 13px; font-weight: 600; overflow-wrap: anywhere; line-height: 1.5; }
+.report-empty { margin: 0; padding: 15px; color: #8b7e7d; background: #faf6f0; border: 1px dashed #d9cbbb; border-radius: 8px; font-size: 12px; line-height: 1.6; }
+.report-nested-value { min-width: 0; }
+.report-nested-value .report-detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.report-nested-value .report-detail { background: #fffdfa; }
+
+.report-finance-highlights { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; }
+.report-finance-highlights > div { min-width: 0; display: grid; gap: 8px; padding: 15px; border-radius: 8px; background: #f7f2eb; }
+.report-finance-highlights strong { color: var(--planora-plum); font-size: 15px; overflow-wrap: anywhere; }
+.report-subdetails { margin-top: 20px; }
+.report-subdetails h3, .report-finance-block h3 { margin: 0 0 12px; color: var(--planora-plum); font-size: 13px; }
+.report-subheading-with-icon { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; color: var(--planora-olive); }
+.report-subheading-with-icon h3 { margin: 0; }
+.report-finance-sections { display: grid; gap: 20px; margin-top: 22px; }
+.report-finance-block { padding: 17px; border: 1px solid #e9dfd3; border-radius: 9px; background: #fffdfa; break-inside: auto; }
+.report-helper-note { margin: 10px 0 0; color: #8b7e7d; font-size: 11px; line-height: 1.6; }
+.report-formula-list { display: grid; gap: 8px; margin-top: 13px; }
+.report-formula-item { display: grid; gap: 5px; padding: 10px 12px; border-left: 3px solid var(--planora-gold); background: #f8f3eb; }
+.report-formula-item span { color: var(--planora-taupe); font-size: 10px; text-transform: uppercase; }
+.report-formula-item strong { color: var(--planora-plum); font-size: 12px; overflow-wrap: anywhere; }
+.report-financial-note { margin-top: 22px; padding: 17px 18px; border: 1px solid #d9c9a8; border-left: 4px solid var(--planora-gold); border-radius: 8px; background: #fbf7ef; }
+.report-financial-note h3 { margin: 0 0 8px; color: var(--planora-plum); font-family: 'Playfair Display', serif; font-size: 16px; }
+.report-financial-note p { margin: 0; color: #665b60; font-size: 11px; line-height: 1.7; }
+.report-all-finance-details { margin-top: 15px; padding: 12px 14px; border: 1px solid #e9dfd3; border-radius: 8px; }
+.report-all-finance-details summary { color: var(--planora-plum); font-size: 11px; font-weight: 700; cursor: pointer; }
+.report-all-finance-details .report-detail-grid { margin-top: 12px; }
+
+.report-input-row { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid #eee6dc; font-size: 12px; }
+.report-input-row strong { color: #5b465e; }
+.report-input-row span { color: #786d73; text-align: right; overflow-wrap: anywhere; }
+.report-updated { margin: 14px 0 0; color: var(--planora-taupe); font-size: 10px; }
+
+.reports-document-panel {
+  display: flex; align-items: center; gap: 15px; margin-top: 24px; padding: 21px;
+  border-radius: 11px; background: var(--planora-plum); color: #f5eee4;
+}
+.document-icon { width: 43px; height: 43px; display: grid; place-items: center; flex: 0 0 43px; border-radius: 9px; color: var(--planora-gold); background: #ffffff12; }
+.reports-document-panel > div:nth-child(2) { flex: 1; }
+.reports-document-panel h2 { margin: 0 0 5px; font-family: 'Playfair Display', serif; font-size: 18px; }
+.reports-document-panel p { margin: 0; color: #d8cbd8; font-size: 11px; line-height: 1.5; }
+.reports-document-panel button {
+  min-height: 39px; display: inline-flex; align-items: center; gap: 8px; padding: 0 14px;
+  border: 0; border-radius: 6px; background: var(--planora-gold); color: var(--planora-violet);
+  font: 700 11px 'DM Sans', sans-serif; cursor: pointer;
+}
+.reports-footer { display: flex; justify-content: space-between; gap: 15px; padding: 25px 2px 0; color: var(--planora-taupe); font-size: 9px; letter-spacing: .8px; }
+
+/* Saved design top-view preview */
+.report-floorplan-section { margin-top: 22px; }
+.report-floorplan-wrap { padding: 16px; border: 1px solid var(--report-border); border-radius: 10px; background: #fbf8f3; }
+.report-floorplan-meta { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 14px; color: #786b70; font-size: 10px; font-weight: 700; letter-spacing: 1px; }
+.report-floorplan-meta span:last-child { color: var(--planora-plum); letter-spacing: .3px; }
+.report-floorplan-scroll {
+  overflow: auto; padding: 25px 24px; display: flex; justify-content: center; align-items: center;
+  background-color: #f1ece4;
+  background-image: linear-gradient(#d9d0c4 1px, transparent 1px), linear-gradient(90deg, #d9d0c4 1px, transparent 1px);
+  background-size: 20px 20px; border-radius: 8px;
+}
+.report-floorplan-room {
+  position: relative; flex: 0 0 auto; max-width: none;
+  box-shadow: 0 5px 18px #26152f22;
+  background-image: linear-gradient(#99877d18 1px, transparent 1px), linear-gradient(90deg, #99877d18 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+.report-plan-opening {
+  position: absolute; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 3px;
+  min-width: 28px; height: 17px; transform: translateX(-50%); font-size: 7px; font-weight: 800;
+  letter-spacing: .3px; white-space: nowrap;
+}
+.report-plan-opening small { font-size: 7px; }
+.report-plan-door { color: var(--planora-violet); background: #f8f4ef; border: 1px solid var(--planora-gold); }
+.report-plan-window { color: #315d68; background: #d9edf0; border: 1px solid #6c9da7; }
+.report-plan-opening.side-back { top: -12px; }
+.report-plan-opening.side-front { bottom: -12px; }
+.report-plan-opening.side-left { left: -12px !important; top: var(--opening-top, 50%); transform: translate(-50%, -50%) rotate(90deg); }
+.report-plan-opening.side-right { right: auto; left: calc(100% + 12px) !important; transform: translate(-50%, -50%) rotate(90deg); }
+.report-plan-furniture {
+  position: absolute; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px; min-width: 34px; min-height: 28px; padding: 3px; border: 1.5px solid #fffdfa;
+  border-radius: 5px; color: #fffdfa; box-shadow: 0 2px 5px #26152f35; overflow: hidden;
+}
+.report-plan-furniture svg { flex: 0 0 auto; }
+.report-plan-furniture span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 8px; font-weight: 700; line-height: 1.1; }
+.report-floorplan-legend { display: flex; flex-wrap: wrap; gap: 15px; padding: 13px 2px 4px; color: #786d73; font-size: 10px; }
+.report-floorplan-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.report-floorplan-legend i { display: inline-block; width: 13px; height: 9px; border-radius: 2px; }
+.legend-wall { background: var(--planora-plum); }
+.legend-door { background: var(--planora-gold); }
+.legend-window { background: #8dbbc5; }
+.legend-furniture { background: var(--planora-olive); }
+.report-floorplan-caption { margin: 8px 0 0; color: var(--planora-taupe); font-size: 10px; line-height: 1.5; }
+
+/* Print-only Planora page frame, vertical label and page numbering */
+.pdf-page-frame, .pdf-side-label, .pdf-page-number { display: none; }
+
+@media (max-width: 950px) {
+  .reports-header { align-items: flex-start; flex-direction: column; padding: 18px 5%; gap: 15px; }
+  .reports-nav { gap: 13px 19px; }
+  .reports-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .report-finance-highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 620px) {
+  .reports-container { width: 92%; padding-top: 30px; }
+  .reports-page-heading { align-items: flex-start; flex-direction: column; }
+  .reports-heading-actions { width: 100%; }
+  .reports-heading-actions > * { flex: 1; }
+  .reports-overview { gap: 9px; }
+  .reports-overview-card { align-items: flex-start; flex-direction: column; padding: 13px; }
+  .reports-overview-card strong { font-size: 12px; }
+  .report-section { padding: 18px 15px; }
+  .report-section-heading { align-items: flex-start; flex-wrap: wrap; }
+  .report-status { margin-left: 55px; }
+  .report-detail-grid, .report-nested-value .report-detail-grid { grid-template-columns: 1fr; }
+  .report-finance-highlights { grid-template-columns: 1fr 1fr; }
+  .report-finance-highlights > div { padding: 12px; }
+  .report-finance-highlights strong { font-size: 13px; }
+  .reports-document-panel { align-items: flex-start; flex-wrap: wrap; }
+  .reports-document-panel > div:nth-child(2) { min-width: calc(100% - 65px); }
+  .reports-document-panel button { width: 100%; justify-content: center; }
+  .reports-footer { flex-direction: column; }
+  .report-floorplan-wrap { padding: 10px; }
+  .report-floorplan-scroll { justify-content: flex-start; padding: 22px 18px; }
+  .report-floorplan-meta { font-size: 8px; }
+  .report-plan-furniture span { font-size: 7px; }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 17mm 18mm 19mm 20mm;
+    @bottom-right {
+      content: "PLANORA  |  Page " counter(page);
+      color: #482b50;
+      font: 600 8px 'DM Sans', sans-serif;
+      letter-spacing: .6px;
+    }
+  }
+
+  html, body, #root {
+    min-height: 0 !important;
+    background: #fff !important;
+  }
+  body, .reports-page {
+    background: #fff !important;
+    color: var(--planora-violet) !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .no-print, .reports-header { display: none !important; }
+  .reports-page { min-height: 0; }
+  .reports-container { width: 100%; max-width: none; margin: 0; padding: 0; }
+  .reports-page-heading { margin: 0 0 16px; padding-bottom: 12px; border-bottom: 1px solid #d9c9a8; }
+  .reports-page-heading h1 { font-size: 27px; color: var(--planora-violet) !important; }
+  .reports-page-heading p { font-size: 10px; }
+  .reports-eyebrow { color: var(--planora-taupe) !important; }
+  .reports-overview { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .reports-overview-card, .report-section {
+    box-shadow: none !important;
+    background: #fffdfa !important;
+    border-color: #e5dbcf !important;
+  }
+  .reports-overview-card { padding: 10px; }
+  .report-section { padding: 15px; margin: 10px 0; border-radius: 4px; }
+  .report-section-heading { margin-bottom: 13px; }
+  .report-section-title h2 { font-size: 16px; color: var(--planora-plum) !important; }
+  .report-section-title p { font-size: 9px; }
+  .report-detail { padding: 9px 10px; background: #fdfaf6 !important; break-inside: avoid; }
+  .report-detail > span, .report-finance-highlights span { color: var(--planora-taupe) !important; }
+  .report-detail > strong, .report-finance-highlights strong { color: var(--planora-plum) !important; }
+  .report-finance-highlights { grid-template-columns: repeat(2, 1fr); }
+  .report-finance-highlights > div { padding: 10px; background: #f7f2eb !important; }
+  .report-finance-block { padding: 12px; background: #fffdfa !important; }
+  .report-financial-note { background: #fbf7ef !important; break-inside: avoid; }
+  .report-financial-note p { font-size: 9px; }
+  .report-floorplan-wrap, .report-floorplan-scroll { break-inside: avoid; }
+  .report-floorplan-scroll { overflow: visible; background-color: #f1ece4 !important; }
+  .report-floorplan-room { max-width: 100%; }
+  .report-plan-furniture span { font-size: 7px; }
+  .reports-footer { padding-top: 15px; font-size: 8px; }
+  .pdf-page-frame {
+    display: block !important;
+    position: fixed;
+    inset: 5mm;
+    border: 1px solid #d8c8ad;
+    outline: 1px solid #eadfce;
+    outline-offset: 2.2mm;
+    pointer-events: none;
+    z-index: 9999;
+  }
+  .pdf-side-label {
+    display: block !important;
+    position: fixed;
+    left: -13mm;
+    top: 42%;
+    transform: rotate(-90deg);
+    transform-origin: center;
+    color: var(--planora-plum) !important;
+    font: 700 9px 'DM Sans', sans-serif;
+    letter-spacing: 3px;
+    z-index: 10000;
+  }
+  .pdf-page-number {
+    display: block !important;
+    position: fixed;
+    right: 0;
+    bottom: -13mm;
+    color: var(--planora-taupe) !important;
+    font: 600 8px 'DM Sans', sans-serif;
+    letter-spacing: 1px;
+    z-index: 10000;
+  }
+  .pdf-page-number::after {
+    content: "  |  Page " counter(page);
+    color: var(--planora-plum);
+    font-weight: 700;
+  }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  a { color: inherit !important; text-decoration: none !important; }
+}
+
+/* Saved Finance Calculator layouts */
+.report-finance-sections { display: grid; gap: 22px; }
+.report-finance-block { background: #fffdf9; border: 1px solid rgba(72,43,80,.13); border-radius: 16px; padding: 22px; break-inside: avoid; }
+.report-subheading-with-icon { display:flex; align-items:center; gap:10px; color:#482B50; margin-bottom:18px; }
+.report-subheading-with-icon h3 { margin:0; color:#26152F; font-size:17px; }
+.report-finance-split { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap:24px; align-items:start; }
+.report-investment-chart { height:290px; width:100%; }
+.report-finance-value-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.report-finance-value-grid.three-columns { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.report-finance-value-grid .report-detail { min-width:0; }
+.panel-subtitle { color:#482B50; font-size:14px; font-weight:700; margin:0 0 14px; }
+.report-finance-total { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:15px 18px; margin-top:18px; border-radius:10px; background:#f2ecf1; color:#26152F; }
+.report-finance-total strong { font-size:18px; color:#482B50; }
+.report-revenue-result-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:16px; }
+.report-revenue-result-grid > div, .report-customer-profit-summary > div { padding:13px; border-radius:10px; background:#f8f4ef; display:flex; flex-direction:column; gap:6px; }
+.report-revenue-result-grid span, .report-customer-profit-summary span, .report-break-even-metric span { color:#766b79; font-size:12px; }
+.report-revenue-result-grid strong, .report-customer-profit-summary strong, .report-break-even-metric strong { color:#26152F; font-size:15px; }
+.report-revenue-result-grid small { color:#99877D; font-size:11px; }
+.report-customer-profit-summary { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:10px; }
+.customer-break-even-side { padding:18px; border-radius:12px; background:#f8f4ef; }
+.report-break-even-metric { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 0; border-bottom:1px solid rgba(72,43,80,.12); }
+.report-break-even-metric:last-child { border-bottom:0; }
+.report-staff-table-wrap { overflow-x:auto; }
+.report-staff-table { width:100%; border-collapse:collapse; }
+.report-staff-table th, .report-staff-table td { text-align:left; padding:13px 12px; border-bottom:1px solid rgba(72,43,80,.12); }
+.report-staff-table th { color:#482B50; font-size:12px; background:#f8f4ef; }
+.report-staff-table td { color:#3b3040; font-size:13px; }
+.report-season-input-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.report-season-card { border:1px solid rgba(72,43,80,.12); border-radius:12px; padding:18px; background:#fbf8f4; display:grid; gap:12px; }
+.report-season-card h4 { margin:0; color:#26152F; }
+.report-season-card .report-detail { display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px solid rgba(72,43,80,.1); }
+.report-season-card .season-result { color:#482B50; margin-top:4px; }
+.report-season-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:16px; }
+.report-season-summary > div { display:flex; flex-direction:column; gap:5px; background:#f4eef4; padding:14px; border-radius:10px; }
+.report-season-summary span, .report-season-annual span { color:#766b79; font-size:12px; }
+.report-season-summary strong { color:#482B50; font-size:19px; }
+.report-season-annual { display:flex; flex-direction:column; gap:6px; background:#482B50; color:#fff; border-radius:12px; padding:18px; margin-top:14px; }
+.report-season-annual span, .report-season-annual small { color:#eadfef; }
+.report-season-annual strong { font-size:22px; color:#fff; }
+.report-designer-3d-wrap { border:1px solid rgba(72,43,80,.15); border-radius:14px; overflow:hidden; background:#E9DDCA; }
+.report-designer-3d-canvas { width:100%; height:540px; background:#E9DDCA; }
+.report-designer-3d-canvas canvas { display:block; width:100%; height:100%; }
+.report-designer-3d-wrap .report-floorplan-meta { padding:14px 16px; }
+.report-designer-3d-wrap .report-floorplan-legend { padding:12px 16px; }
+.report-designer-3d-wrap .report-floorplan-caption { padding:0 16px 14px; }
+@media (max-width: 760px) {
+  .report-finance-split { grid-template-columns:1fr; }
+  .report-finance-value-grid.three-columns, .report-revenue-result-grid { grid-template-columns:1fr; }
+  .report-season-input-grid { grid-template-columns:1fr; }
+  .report-designer-3d-canvas { height:380px; }
+}
+/* PLANORA Professional PDF Document */
+@media print {
+
+  @page {
+    size: A4;
+    margin: 20mm 18mm 20mm 18mm;
+
+    @bottom-center {
+      content: "PLANORA  |  BUSINESS REPORT  |  PAGE " counter(page);
+      color: #482b50;
+      font: 600 8px 'DM Sans', sans-serif;
+      letter-spacing: 1px;
+    }
+  }
+
+  html,
+  body,
+  #root {
+    background: #ffffff !important;
+  }
+
+  .reports-page {
+    background: #ffffff !important;
+    position: relative;
+  }
+
+  .reports-container {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+  }
+
+  /* Remove all outer borders and decorative frames */
+  .pdf-page-frame,
+  .pdf-side-label,
+  .pdf-page-number {
+    display: none !important;
+  }
+
+  .reports-overview-card,
+  .report-section,
+  .report-finance-block,
+  .report-floorplan-wrap,
+  .report-location-profile {
+    box-shadow: none !important;
+  }
+
+  .reports-overview-card,
+  .report-section {
+    border: none !important;
+    border-radius: 0 !important;
+  }
+
+  /* Centered Planora document heading */
+  .pdf-report-header {
+    display: block !important;
+    text-align: center;
+    margin: 0 0 25px;
+    padding: 0 0 15px;
+    border-bottom: 1px solid #c6a15b;
+  }
+
+  .pdf-report-header h1 {
+    margin: 0;
+    color: #26152f !important;
+    font: 700 30px 'Playfair Display', serif;
+    letter-spacing: 5px;
+  }
+
+  .pdf-report-header p {
+    margin: 5px 0 0;
+    color: #c6a15b !important;
+    font: 600 10px 'DM Sans', sans-serif;
+    letter-spacing: 3px;
+  }
+
+  /* Diagonal watermark on every printed page */
+  .reports-page::before {
+    content: "PLANORA BUSINESS REPORT";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    text-align: center;
+    transform: translate(-50%, -50%) rotate(-38deg);
+    color: rgba(72, 43, 80, 0.075) !important;
+    font: 700 38px 'DM Sans', sans-serif;
+    letter-spacing: 5px;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .reports-container > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .reports-page-heading {
+    border: none !important;
+    padding-bottom: 10px;
+  }
+
+  .report-section {
+    padding: 15px 0;
+    margin: 12px 0;
+    break-inside: auto;
+  }
+
+  .report-section-heading,
+  .report-detail,
+  .report-financial-note,
+  .report-location-info-block,
+  .report-location-facts > div {
+    break-inside: avoid;
+  }
+
+  .report-finance-block,
+  .report-season-card,
+  .report-designer-3d-wrap {
+    break-inside: avoid;
+  }
+
+  .report-designer-3d-canvas {
+    height: 460px;
+  }
+
+  .report-finance-sections {
+    gap: 14px;
+  }
+
+  .reports-footer {
+    border: none !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+
+/* Selected location popup-style profile in the report */
+.report-location-profile { overflow:hidden; border:1px solid #e5dbcf; border-radius:12px; background:#fffdfa; }
+.report-location-profile-header { display:flex; justify-content:space-between; align-items:flex-start; gap:18px; padding:20px 21px; background:#f7f2eb; border-bottom:1px solid #e5dbcf; }
+.report-location-eyebrow { color:var(--planora-taupe); font-size:9px; font-weight:700; letter-spacing:1.8px; }
+.report-location-profile-header h3 { margin:6px 0 4px; color:var(--planora-violet); font:600 21px 'Playfair Display',serif; }
+.report-location-profile-header p { margin:0; color:#766b72; font-size:12px; }
+.report-location-match { flex:0 0 auto; padding:8px 11px; border-radius:30px; background:#edf0e7; color:#53633e; font-size:10px; font-weight:800; letter-spacing:.5px; }
+.report-location-description { margin:0; padding:15px 20px 0; color:#6e6268; font-size:12px; line-height:1.7; }
+.report-location-facts { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; padding:17px 20px; }
+.report-location-facts > div { min-width:0; display:grid; gap:7px; padding:13px; border:1px solid #eee6dc; border-radius:8px; background:#fdfaf6; }
+.report-location-facts span { color:var(--planora-taupe); font-size:9px; text-transform:uppercase; letter-spacing:.7px; }
+.report-location-facts strong { color:var(--planora-plum); font-size:13px; overflow-wrap:anywhere; }
+.report-location-content-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding:0 20px 17px; }
+.report-location-info-block { min-width:0; padding:14px; border:1px solid #eee6dc; border-radius:8px; background:#fffdfa; }
+.report-location-info-block h4 { margin:0 0 9px; color:var(--planora-plum); font-size:12px; }
+.report-location-info-block p { display:flex; gap:7px; margin:6px 0 0; color:#6e6268; font-size:11px; line-height:1.6; overflow-wrap:anywhere; }
+.report-location-info-block p::before { content:'•'; color:var(--planora-gold); font-weight:800; }
+.report-location-chips { display:flex; flex-wrap:wrap; gap:7px; }
+.report-location-chips span { padding:6px 9px; border-radius:20px; background:#f0e8dc; color:var(--planora-plum); font-size:10px; }
+.report-location-pros-cons { grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.report-location-disclaimer { margin:0; padding:12px 20px; border-top:1px solid #eee6dc; color:#8b7e7d; background:#faf6f0; font-size:10px; line-height:1.6; }
+@media (max-width:760px) { .report-location-facts { grid-template-columns:repeat(2,minmax(0,1fr)); } .report-location-content-grid { grid-template-columns:1fr; } .report-location-pros-cons { grid-column:auto; grid-template-columns:1fr; } }
+@media print { .report-location-profile, .report-location-info-block, .report-location-facts > div { break-inside:avoid; } .report-location-profile-header { padding:12px 14px; } .report-location-facts { padding:12px 14px; } .report-location-content-grid { padding:0 14px 12px; } }
+.business-design-3d-preview {
+  width: 100%;
+  height: 550px;
+  min-height: 550px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f5f1eb;
+  position: relative;
+}
+
+.business-design-3d-preview canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+/* PLANORA - Clean PDF Print Layout */
+@media print {
+  @page {
+    size: A4;
+    margin: 17mm 16mm 19mm 16mm;
+
+    @bottom-center {
+      content: "PLANORA | BUSINESS REPORT | PAGE " counter(page);
+      color: #482b50;
+      font: 600 8px 'DM Sans', sans-serif;
+      letter-spacing: 1px;
+    }
+  }
+
+  html,
+  body,
+  #root {
+    width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  body,
+  .reports-page {
+    color: #26152f !important;
+    background: #fff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide application navigation and non-report controls */
+  .no-print,
+  .reports-header,
+  .reports-nav,
+  .reports-heading-actions {
+    display: none !important;
+  }
+
+  .reports-page {
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    position: relative !important;
+  }
+
+  .reports-container {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  /* Report heading */
+  .pdf-report-header {
+    display: block !important;
+    text-align: center;
+    margin: 0 0 22px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid #c6a15b;
+  }
+
+  .pdf-report-header h1 {
+    margin: 0;
+    color: #26152f !important;
+    font: 700 28px 'Playfair Display', serif;
+    letter-spacing: 4px;
+  }
+
+  .pdf-report-header p {
+    margin: 5px 0 0;
+    color: #c6a15b !important;
+    font: 600 10px 'DM Sans', sans-serif;
+    letter-spacing: 3px;
+  }
+
+  .reports-page-heading {
+    margin: 0 0 14px !important;
+    padding-bottom: 12px !important;
+    border-bottom: 1px solid #e5dbcf;
+  }
+
+  .reports-page-heading h1 {
+    font-size: 26px !important;
+    color: #26152f !important;
+  }
+
+  .reports-page-heading p {
+    font-size: 10px !important;
+  }
+
+  /* Overview */
+  .reports-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    margin-bottom: 14px !important;
+  }
+
+  .reports-overview-card,
+  .report-section {
+    box-shadow: none !important;
+    background: #fffdfa !important;
+  }
+
+  .reports-overview-card {
+    padding: 10px !important;
+    border: 1px solid #e5dbcf !important;
+  }
+
+  /* Main report sections */
+  .report-section {
+    padding: 14px 0 !important;
+    margin: 10px 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+
+  .report-section-heading {
+    margin-bottom: 12px !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .report-section-title h2 {
+    font-size: 16px !important;
+    color: #482b50 !important;
+  }
+
+  .report-section-title p {
+    font-size: 9px !important;
+  }
+
+  .report-detail-grid {
+    gap: 8px !important;
+  }
+
+  .report-detail {
+    padding: 9px !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .report-detail > span,
+  .report-finance-highlights span {
+    color: #99877d !important;
+  }
+
+  .report-detail > strong,
+  .report-finance-highlights strong {
+    color: #482b50 !important;
+  }
+
+  /* Financial report */
+  .report-finance-highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .report-finance-highlights > div {
+    padding: 10px !important;
+    background: #f7f2eb !important;
+    break-inside: avoid;
+  }
+
+  .report-finance-sections {
+    gap: 12px !important;
+  }
+
+  .report-finance-block {
+    padding: 12px !important;
+    background: #fffdfa !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+
+  .report-financial-note {
+    background: #fbf7ef !important;
+    break-inside: avoid;
+  }
+
+  /* Location details */
+  .report-location-profile,
+  .report-location-info-block,
+  .report-location-facts > div {
+    break-inside: avoid;
+  }
+
+  /* Design preview */
+  .report-floorplan-wrap,
+  .report-floorplan-scroll,
+  .report-designer-3d-wrap {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .report-floorplan-scroll {
+    overflow: visible !important;
+    background-color: #f1ece4 !important;
+  }
+
+  .report-designer-3d-canvas {
+    height: 420px !important;
+    max-height: 420px !important;
+  }
+
+  .business-design-3d-preview {
+    height: 420px !important;
+    min-height: 420px !important;
+    max-height: 420px !important;
+    overflow: hidden !important;
+    break-inside: avoid;
+  }
+
+  .business-design-3d-preview canvas,
+  .report-designer-3d-canvas canvas {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  /* Component labels */
+  .report-input-row {
+    break-inside: avoid;
+  }
+
+  /* Footer */
+  .reports-footer {
+    padding-top: 12px !important;
+    break-before: auto !important;
+    page-break-before: auto !important;
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+
+  /* Remove decorative fixed elements */
+  .pdf-page-frame,
+  .pdf-side-label,
+  .pdf-page-number {
+    display: none !important;
+  }
+
+  .reports-page::before {
+    content: "PLANORA BUSINESS REPORT";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    text-align: center;
+    transform: translate(-50%, -50%) rotate(-38deg);
+    color: rgba(72, 43, 80, 0.055) !important;
+    font: 700 34px 'DM Sans', sans-serif;
+    letter-spacing: 4px;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .reports-container > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

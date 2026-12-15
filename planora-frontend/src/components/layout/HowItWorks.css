@@ -1,0 +1,270 @@
+
+/* ========================================
+   PLANORA - HOW IT WORKS
+======================================== */
+
+.how-section {
+  width: 100%;
+  padding: 110px 0;
+
+  background: #26152F;
+  position: relative;
+  overflow: hidden;
+}
+
+.how-container {
+  width: min(1100px, 90%);
+  margin: 0 auto;
+}
+
+/* ========================================
+   SECTION HEADING
+======================================== */
+
+.how-heading {
+  max-width: 760px;
+  margin: 0 auto 75px;
+  text-align: center;
+}
+
+.how-label {
+  display: inline-block;
+
+  color: #C6A15B;
+
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+
+  margin-bottom: 20px;
+}
+
+.how-heading h2 {
+  color: #E9DDCA;
+
+  font-family: 'Playfair Display', serif;
+
+  font-size: clamp(36px, 5vw, 54px);
+  line-height: 1.2;
+
+  margin-bottom: 22px;
+}
+
+.how-heading h2 span {
+  display: block;
+  color: #C6A15B;
+}
+
+.how-heading p {
+  max-width: 650px;
+  margin: 0 auto;
+
+  color: #C9BDB5;
+
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* ========================================
+   PROCESS STEPS
+======================================== */
+
+.how-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 55px 35px;
+}
+
+/* ========================================
+   INDIVIDUAL STEP
+======================================== */
+
+.how-step {
+  position: relative;
+  min-width: 0;
+}
+
+.how-step-visual {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 25px;
+}
+
+.how-step-icon {
+  width: 70px;
+  height: 70px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #C6A15B;
+
+  background: rgba(198, 161, 91, 0.12);
+
+  border: 1px solid rgba(198, 161, 91, 0.35);
+  border-radius: 16px;
+
+  transition: all 0.35s ease;
+}
+
+.how-step:hover .how-step-icon {
+  color: #26152F;
+  background: #C6A15B;
+
+  transform: translateY(-5px);
+}
+
+.how-step-number {
+  color: rgba(198, 161, 91, 0.45);
+
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  font-weight: 700;
+}
+
+/* ========================================
+   STEP CONTENT
+======================================== */
+
+.how-step-label {
+  color: #C6A15B;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.how-step-content h3 {
+  color: #E9DDCA;
+
+  font-family: 'Playfair Display', serif;
+
+  font-size: 21px;
+  line-height: 1.4;
+
+  margin: 12px 0;
+}
+
+.how-step-content p {
+  color: #BDB0B5;
+
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* ========================================
+   STEP CONNECTOR
+======================================== */
+
+.how-step-connector {
+  position: absolute;
+
+  left: 0;
+  bottom: -28px;
+
+  width: 55px;
+  height: 2px;
+
+  background: #C6A15B;
+  opacity: 0.65;
+}
+
+/* ========================================
+   BOTTOM MESSAGE
+======================================== */
+
+.how-bottom {
+  margin-top: 85px;
+  padding: 35px 20px;
+
+  text-align: center;
+
+  background: rgba(233, 221, 202, 0.05);
+
+  border: 1px solid rgba(198, 161, 91, 0.25);
+  border-radius: 12px;
+}
+
+.how-bottom h3 {
+  color: #E9DDCA;
+
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px, 3vw, 30px);
+
+  margin-bottom: 12px;
+}
+
+.how-bottom p {
+  color: #C6A15B;
+  font-size: 14px;
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 900px) {
+
+  .how-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 45px 25px;
+  }
+
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+
+  .how-section {
+    padding: 75px 0;
+  }
+
+  .how-heading {
+    margin-bottom: 50px;
+  }
+
+  .how-heading h2 {
+    font-size: 35px;
+  }
+
+  .how-heading p {
+    font-size: 14px;
+  }
+
+  .how-steps {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .how-step-icon {
+    width: 60px;
+    height: 60px;
+  }
+
+  .how-step-number {
+    font-size: 35px;
+  }
+
+  .how-bottom {
+    margin-top: 55px;
+  }
+
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .how-step-icon {
+    transition: none;
+  }
+
+}

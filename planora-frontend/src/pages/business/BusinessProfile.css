@@ -1,0 +1,511 @@
+﻿
+.business-profile-page {
+  min-height: 100vh;
+  background: #F8F5F0;
+  color: #26152F;
+  font-family: inherit;
+}
+
+.business-profile-header {
+  height: 76px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #26152F;
+}
+
+.business-profile-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #E9DDCA;
+  text-decoration: none;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.business-brand-icon {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  background: #C6A15B;
+  color: #26152F;
+  border-radius: 11px;
+}
+
+.business-back-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #E9DDCA;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s;
+}
+
+.business-back-link:hover {
+  color: #C6A15B;
+}
+
+.business-profile-container {
+  max-width: 1000px;
+  width: 90%;
+  margin: 0 auto;
+  padding: 55px 0 80px;
+}
+
+.business-profile-heading {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 35px;
+}
+
+.business-eyebrow {
+  color: #99877D;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.business-profile-heading h1 {
+  font-size: clamp(30px, 4vw, 43px);
+  line-height: 1.2;
+  margin: 15px 0;
+  color: #26152F;
+}
+
+.business-profile-heading h1 span {
+  color: #A47D3D;
+}
+
+.business-profile-heading p {
+  color: #756A70;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.business-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 570px;
+  margin: 0 auto 38px;
+  gap: 15px;
+}
+
+.business-progress-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #99877D;
+}
+
+.business-progress-step > span {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #D4C9BD;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.business-progress-step.active > span {
+  background: #26152F;
+  color: #E9DDCA;
+  border-color: #26152F;
+}
+
+.business-progress-step strong {
+  display: block;
+  font-size: 13px;
+  color: #26152F;
+}
+
+.business-progress-step small {
+  display: block;
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+.business-progress-line {
+  width: 70px;
+  height: 1px;
+  background: #D4C9BD;
+}
+
+.business-profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.business-form-section {
+  background: #FFFFFF;
+  border: 1px solid #E8DFD5;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 7px 25px rgba(38, 21, 47, 0.035);
+}
+
+.business-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+.business-section-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #F1EAF1;
+  color: #482B50;
+  flex-shrink: 0;
+}
+
+.business-section-heading h2 {
+  margin: 0 0 5px;
+  color: #26152F;
+  font-size: 19px;
+}
+
+.business-section-heading p {
+  margin: 0;
+  color: #99877D;
+  font-size: 13px;
+}
+
+.business-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.business-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.business-field.full-width {
+  grid-column: 1 / -1;
+}
+
+.business-field label {
+  color: #3C2A40;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.business-field input,
+.business-field select,
+.business-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 46px;
+  padding: 13px 14px;
+  border: 1px solid #DED5CC;
+  border-radius: 9px;
+  background: #FFFEFC;
+  color: #26152F;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Business Type and Category dropdown visibility */
+.business-field select {
+  display: block;
+  position: relative;
+  z-index: 1;
+  appearance: auto;
+  -webkit-appearance: auto;
+  cursor: pointer;
+  color: #26152F;
+  background-color: #FFFEFC;
+}
+
+.business-field select option {
+  background-color: #FFFFFF;
+  color: #26152F;
+  padding: 10px;
+}
+
+.business-field input:focus,
+.business-field select:focus,
+.business-field textarea:focus {
+  border-color: #A47D3D;
+  box-shadow: 0 0 0 3px rgba(198, 161, 91, 0.13);
+}
+
+.business-field select:focus {
+  border-color: #A47D3D;
+}
+
+.business-field input::placeholder,
+.business-field textarea::placeholder {
+  color: #B0A49B;
+}
+
+.business-field textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.business-field small {
+  color: #99877D;
+  font-size: 11px;
+}
+
+.business-input-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.business-input-icon > svg {
+  position: absolute;
+  left: 13px;
+  color: #99877D;
+  pointer-events: none;
+}
+
+.business-input-icon input {
+  padding-left: 42px;
+}
+
+.business-facilities-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.business-facility-card {
+  position: relative;
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 9px;
+  padding: 15px;
+  border: 1px solid #E5DBD0;
+  border-radius: 11px;
+  background: #FFFEFC;
+  color: #756A70;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.business-facility-card:hover {
+  border-color: #C6A15B;
+  transform: translateY(-2px);
+}
+
+.business-facility-card.selected {
+  background: #F4EFF4;
+  border-color: #482B50;
+  color: #482B50;
+}
+
+.facility-check {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  color: #727653;
+}
+
+.business-form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 5px 2px;
+}
+
+.business-form-footer p {
+  color: #99877D;
+  font-size: 12px;
+}
+
+.business-submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 22px;
+  border: none;
+  border-radius: 9px;
+  background: #26152F;
+  color: #E9DDCA;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.business-submit-btn:hover {
+  background: #482B50;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(38, 21, 47, 0.15);
+}
+
+.business-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.business-save-success {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1px solid #C9D4BD;
+  border-radius: 10px;
+  background: #F1F5ED;
+  color: #536345;
+}
+
+.business-save-success p {
+  margin: 4px 0 0;
+  font-size: 12px;
+}
+
+.business-save-success strong {
+  font-size: 14px;
+}
+
+@media (max-width: 650px) {
+  .business-profile-header {
+    padding: 0 5%;
+    height: 66px;
+  }
+
+  .business-profile-brand {
+    font-size: 20px;
+  }
+
+  .business-profile-container {
+    width: 92%;
+    padding: 38px 0 55px;
+  }
+
+  .business-profile-heading {
+    margin-bottom: 28px;
+  }
+
+  .business-progress {
+    gap: 8px;
+  }
+
+  .business-progress-line {
+    width: 25px;
+  }
+
+  .business-progress-step {
+    gap: 6px;
+  }
+
+  .business-progress-step strong {
+    font-size: 11px;
+  }
+
+  .business-progress-step small {
+    font-size: 10px;
+  }
+
+  .business-progress-step > span {
+    width: 32px;
+    height: 32px;
+    font-size: 11px;
+  }
+
+  .business-form-section {
+    padding: 20px 16px;
+  }
+
+  .business-section-heading {
+    gap: 10px;
+  }
+
+  .business-section-heading h2 {
+    font-size: 17px;
+  }
+
+  .business-section-heading p {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .business-form-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .business-facilities-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .business-facility-card {
+    min-height: 85px;
+    padding: 12px;
+  }
+
+  .business-form-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .business-submit-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .business-back-link {
+    font-size: 12px;
+  }
+
+  .business-facilities-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.business-field select.business-dropdown {
+  display: block !important;
+  width: 100% !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  padding: 0 14px !important;
+  background-color: #FFFEFC !important;
+  color: #26152F !important;
+  border: 1px solid #DED5CC !important;
+  border-radius: 9px !important;
+  font-size: 14px !important;
+  line-height: normal !important;
+  appearance: auto !important;
+  -webkit-appearance: auto !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  cursor: pointer;
+}
+
+.business-field select.business-dropdown option {
+  display: block;
+  background: #FFFFFF;
+  color: #26152F;
+}

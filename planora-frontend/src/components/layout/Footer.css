@@ -1,0 +1,262 @@
+
+/* ========================================
+   PLANORA - FOOTER
+======================================== */
+
+.footer-section {
+  width: 100%;
+  padding: 75px 0 25px;
+
+  background: #26152F;
+  color: #E9DDCA;
+
+  border-top: 1px solid rgba(198, 161, 91, 0.25);
+}
+
+.footer-container {
+  width: min(1200px, 90%);
+  margin: 0 auto;
+}
+
+/* ========================================
+   FOOTER MAIN
+======================================== */
+
+.footer-main {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1.2fr 1.2fr;
+
+  gap: 45px;
+
+  padding-bottom: 55px;
+}
+
+/* ========================================
+   BRAND
+======================================== */
+
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  color: #E9DDCA;
+
+  font-size: 29px;
+  font-weight: 800;
+
+  text-decoration: none;
+}
+
+.footer-logo svg {
+  color: #C6A15B;
+}
+
+.footer-brand > p {
+  max-width: 290px;
+
+  margin: 22px 0;
+
+  color: #BDB0B5;
+
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* ========================================
+   SOCIAL LINKS
+======================================== */
+
+.footer-socials {
+  display: flex;
+  gap: 12px;
+}
+
+.footer-socials a {
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #C6A15B;
+
+  background: rgba(198, 161, 91, 0.1);
+
+  border: 1px solid rgba(198, 161, 91, 0.25);
+  border-radius: 8px;
+
+  transition: all 0.3s ease;
+}
+
+.footer-socials a:hover {
+  color: #26152F;
+  background: #C6A15B;
+
+  transform: translateY(-3px);
+}
+
+/* ========================================
+   FOOTER COLUMNS
+======================================== */
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 17px;
+}
+
+.footer-column h3 {
+  color: #C6A15B;
+
+  font-family: 'Playfair Display', serif;
+
+  font-size: 19px;
+
+  margin-bottom: 8px;
+}
+
+.footer-column > a {
+  color: #C9BDB5;
+
+  font-size: 13px;
+  text-decoration: none;
+
+  transition: all 0.3s ease;
+}
+
+.footer-column > a:hover {
+  color: #C6A15B;
+  transform: translateX(4px);
+}
+
+/* ========================================
+   CONTACT
+======================================== */
+
+.footer-contact p {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+
+  color: #C9BDB5;
+
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.footer-contact p svg {
+  flex-shrink: 0;
+  color: #C6A15B;
+}
+
+/* ========================================
+   FOOTER BOTTOM
+======================================== */
+
+.footer-bottom {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding-top: 25px;
+
+  border-top: 1px solid rgba(233, 221, 202, 0.15);
+}
+
+.footer-bottom p {
+  color: #99877D;
+  font-size: 12px;
+}
+
+.footer-tagline {
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+/* ========================================
+   BACK TO TOP
+======================================== */
+
+.footer-top-btn {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #26152F;
+  background: #C6A15B;
+
+  border: none;
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.footer-top-btn:hover {
+  background: #E9DDCA;
+  transform: translateY(-4px);
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 950px) {
+
+  .footer-main {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+
+  .footer-section {
+    padding: 60px 0 25px;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr;
+    gap: 35px;
+
+    padding-bottom: 40px;
+  }
+
+  .footer-brand > p {
+    max-width: 100%;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-bottom: 55px;
+  }
+
+  .footer-tagline {
+    font-size: 10px !important;
+  }
+
+  .footer-top-btn {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+  }
+
+}

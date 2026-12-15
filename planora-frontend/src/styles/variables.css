@@ -1,0 +1,22 @@
+
+:root {
+  /* Official Planora Brand Colours */
+  --color-deep-violet: #26152F;
+  --color-plum: #482B50;
+  --color-antique-gold: #C6A15B;
+  --color-olive: #727653;
+  --color-sand: #E9DDCA;
+  --color-rose: #B98291;
+  --color-taupe: #99877D;
+
+  /* Common UI Colours */
+  --color-white: #FFFFFF;
+  --color-black: #000000;
+
+  /* Theme */
+  --color-primary: var(--color-deep-violet);
+  --color-secondary: var(--color-plum);
+  --color-accent: var(--color-antique-gold);
+  --color-background: var(--color-sand);
+  --color-border: var(--color-taupe);
+}
