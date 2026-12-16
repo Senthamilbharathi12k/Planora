@@ -158,6 +158,7 @@ class BusinessProfileSerializer(serializers.ModelSerializer):
 
         return value
 
+    
     def validate_facilities(self, value):
 
         if not isinstance(value, list):
@@ -170,19 +171,45 @@ class BusinessProfileSerializer(serializers.ModelSerializer):
                 'Each facility must be a valid text value.'
             )
 
+        # Reject duplicate selections
         if len(value) != len(set(value)):
             raise serializers.ValidationError(
                 'Duplicate facilities are not allowed.'
             )
 
-        invalid_facilities = [
-            item for item in value
-            if item not in ALLOWED_FACILITIES
-        ]
+        invalid_items = []
 
-        if invalid_facilities:
+        for item in value:
+            item = item.strip()
+
+            if not item:
+                invalid_items.append(item)
+                continue
+
+            # New frontend format: Requirement: ...
+            if item.startswith('Requirement: '):
+                label = item.removeprefix('Requirement: ').strip()
+
+                if not label:
+                    invalid_items.append(item)
+
+            # New frontend format: Facility: ...
+            elif item.startswith('Facility: '):
+                label = item.removeprefix('Facility: ').strip()
+
+                if not label:
+                    invalid_items.append(item)
+
+            # Old plain facility values: preserve compatibility
+            elif item in ALLOWED_FACILITIES:
+                continue
+
+            else:
+                invalid_items.append(item)
+
+        if invalid_items:
             raise serializers.ValidationError(
-                f'Invalid facilities: {", ".join(invalid_facilities)}'
+                f'Invalid facilities: {", ".join(invalid_items)}'
             )
 
         return value
