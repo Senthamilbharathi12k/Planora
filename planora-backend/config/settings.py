@@ -22,6 +22,7 @@ if not SECRET_KEY:
 
 DEBUG = os.getenv("DEBUG", "False").lower() == "true"
 
+
 ALLOWED_HOSTS = [
     host.strip()
     for host in os.getenv(
@@ -30,6 +31,17 @@ ALLOWED_HOSTS = [
     ).split(",")
     if host.strip()
 ]
+
+# Automatically allow Vercel deployment domains
+for vercel_host in [
+    os.getenv("VERCEL_URL"),
+    os.getenv("VERCEL_PROJECT_PRODUCTION_URL"),
+]:
+    if vercel_host:
+        vercel_host = vercel_host.strip().removeprefix("https://").removeprefix("http://").split("/")[0]
+        if vercel_host and vercel_host not in ALLOWED_HOSTS:
+            ALLOWED_HOSTS.append(vercel_host)
+
 
 
 # APPLICATIONS
