@@ -16,3 +16,10 @@ venv/
 # Python cache
 __pycache__/
 *.py[cod]
+# Planora database migration files - keep local only
+/planora_db_backup.sql
+/planora_data.json
+/planora_batches/
+/split_planora_data.py
+/planora-backend/config/mysql_export_settings.py
+/planora-backend/verify_planora.py
