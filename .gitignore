@@ -23,3 +23,9 @@ __pycache__/
 /split_planora_data.py
 /planora-backend/config/mysql_export_settings.py
 /planora-backend/verify_planora.py
+# Planora Transport audit and backup files
+/planora-backend/transport_facility_backup.json
+/planora-backend/transport_osm_audit.json
+/planora-backend/transport_before_cleanup_*.json
+/planora-backend/audit_transport_osm.py
+/planora-backend/cleanup_transport_data.py

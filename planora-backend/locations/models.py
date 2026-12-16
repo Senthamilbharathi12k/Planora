@@ -143,6 +143,13 @@ class NearbyFacility(models.Model):
 
     name = models.CharField(max_length=200)
 
+    # Tamil name
+    name_ta = models.CharField(
+        max_length=200,
+        blank=True,
+        default=''
+    )
+
     category = models.CharField(
         max_length=50,
         choices=FACILITY_CATEGORIES,
@@ -156,6 +163,12 @@ class NearbyFacility(models.Model):
 
     city = models.CharField(max_length=100)
     address = models.TextField(blank=True)
+
+    # Tamil address
+    address_ta = models.TextField(
+        blank=True,
+        default=''
+    )
 
     latitude = models.DecimalField(
         max_digits=10,

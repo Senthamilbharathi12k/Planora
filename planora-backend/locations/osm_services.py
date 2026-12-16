@@ -11,7 +11,6 @@ import urllib.error
 
 NOMINATIM_URL = "https://nominatim.openstreetmap.org/search"
 
-# Primary and backup Overpass servers
 OVERPASS_URLS = [
     "https://ovp.dresel.systems/api-as/interpreter",
     "https://overpass-api.de/api/interpreter",
@@ -21,19 +20,55 @@ USER_AGENT = "PlanoraLocationApp/1.0 (Business Location Planning)"
 
 
 # ==========================================
+# ADDRESS HELPERS
+# ==========================================
+
+def build_address(tags, language="en"):
+    """
+    Build an address only from actual OSM address tags.
+    Does not invent street or postal information.
+    """
+
+    if language == "ta":
+        full_address = tags.get("addr:full:ta", "")
+        suffix = ":ta"
+    else:
+        full_address = tags.get("addr:full", "")
+        suffix = ""
+
+    if full_address and full_address.strip():
+        return full_address.strip()
+
+    keys = [
+        f"addr:housenumber{suffix}",
+        f"addr:street{suffix}",
+        f"addr:suburb{suffix}",
+        f"addr:city{suffix}",
+        f"addr:state{suffix}",
+        f"addr:postcode",
+    ]
+
+    parts = []
+
+    for key in keys:
+        value = tags.get(key, "")
+
+        if isinstance(value, str) and value.strip():
+            parts.append(value.strip())
+
+    return ", ".join(dict.fromkeys(parts))
+
+
+# ==========================================
 # STEP 1: CITY GEOCODING
 # ==========================================
 
 def geocode_city(city, country="India"):
-    """
-    Convert city name into latitude and longitude.
-    Supports different cities and countries.
-    """
 
-    if not city or not city.strip():
+    if not isinstance(city, str) or not city.strip():
         raise ValueError("City name is required.")
 
-    if not country or not country.strip():
+    if not isinstance(country, str) or not country.strip():
         raise ValueError("Country name is required.")
 
     params = urllib.parse.urlencode({
@@ -45,32 +80,36 @@ def geocode_city(city, country="India"):
 
     request = urllib.request.Request(
         f"{NOMINATIM_URL}?{params}",
-        headers={
-            "User-Agent": USER_AGENT
-        }
+        headers={"User-Agent": USER_AGENT}
     )
 
     try:
-        with urllib.request.urlopen(request, timeout=30) as response:
+        with urllib.request.urlopen(
+            request, timeout=30
+        ) as response:
             body = response.read().decode("utf-8").strip()
 
         if not body:
-            raise Exception("Geocoding service returned an empty response.")
+            raise RuntimeError(
+                "Geocoding service returned an empty response."
+            )
 
         results = json.loads(body)
 
     except urllib.error.HTTPError as error:
-        raise Exception(
-            f"Geocoding service returned HTTP {error.code}."
+        raise RuntimeError(
+            f"Geocoding service HTTP error: {error.code}"
         )
 
-    except urllib.error.URLError as error:
-        raise Exception(
-            f"Unable to connect to geocoding service: {error}"
+    except urllib.error.URLError:
+        raise RuntimeError(
+            "Unable to connect to the geocoding service."
         )
 
     except json.JSONDecodeError:
-        raise Exception("Geocoding service returned invalid JSON.")
+        raise RuntimeError(
+            "Geocoding service returned invalid data."
+        )
 
     if not results:
         raise ValueError(
@@ -152,13 +191,6 @@ def get_facility_category(tags):
 # ==========================================
 
 def fetch_nearby_facilities(latitude, longitude, radius=3000):
-    """
-    Fetch nearby facilities using OpenStreetMap Overpass API.
-
-    latitude  : City latitude
-    longitude : City longitude
-    radius    : Search radius in metres
-    """
 
     latitude = float(latitude)
     longitude = float(longitude)
@@ -175,7 +207,6 @@ def fetch_nearby_facilities(latitude, longitude, radius=3000):
             "Radius must be between 250 and 10000 metres."
         )
 
-    # Overpass query
     query = f"""
     [out:json][timeout:25];
     (
@@ -192,10 +223,11 @@ def fetch_nearby_facilities(latitude, longitude, radius=3000):
       node(around:{radius},{latitude},{longitude})["leisure"];
       way(around:{radius},{latitude},{longitude})["leisure"];
 
-      node(around:{radius},{latitude},{longitude})["railway"="station"];
-      way(around:{radius},{latitude},{longitude})["railway"="station"];
+      node(around:{radius},{latitude},{longitude})["railway"~"^(station|halt|tram_stop)$"];
+      way(around:{radius},{latitude},{longitude})["railway"~"^(station|halt|tram_stop)$"];
 
       node(around:{radius},{latitude},{longitude})["highway"="bus_stop"];
+      way(around:{radius},{latitude},{longitude})["highway"="bus_stop"];
     );
     out center;
     """
@@ -203,10 +235,6 @@ def fetch_nearby_facilities(latitude, longitude, radius=3000):
     data = urllib.parse.urlencode({
         "data": query
     }).encode("utf-8")
-
-    # ======================================
-    # TRY MULTIPLE OVERPASS SERVERS
-    # ======================================
 
     errors = []
     result = None
@@ -225,91 +253,70 @@ def fetch_nearby_facilities(latitude, longitude, radius=3000):
 
         try:
             with urllib.request.urlopen(
-                request,
-                timeout=60
+                request, timeout=60
             ) as response:
 
-                response_body = (
-                    response.read().decode("utf-8").strip()
-                )
+                body = response.read().decode("utf-8").strip()
 
-            if not response_body:
-                errors.append(
-                    f"{endpoint}: Empty response"
-                )
+            if not body:
+                errors.append(f"{endpoint}: Empty response")
                 continue
 
-            try:
-                result = json.loads(response_body)
+            payload = json.loads(body)
 
-            except json.JSONDecodeError:
-                errors.append(
-                    f"{endpoint}: Invalid JSON response: "
-                    f"{response_body[:200]}"
-                )
-                result = None
+            if (
+                not isinstance(payload, dict)
+                or not isinstance(payload.get("elements"), list)
+            ):
+                errors.append(f"{endpoint}: Invalid response structure")
                 continue
 
-            if not isinstance(result, dict) or "elements" not in result:
-                errors.append(
-                    f"{endpoint}: Invalid Overpass response structure"
-                )
-                result = None
-                continue
-
-            # Server successfully returned valid JSON
+            result = payload
             break
 
         except urllib.error.HTTPError as error:
-            errors.append(
-                f"{endpoint}: HTTP {error.code}"
-            )
-            continue
+            errors.append(f"{endpoint}: HTTP {error.code}")
 
-        except urllib.error.URLError as error:
-            errors.append(
-                f"{endpoint}: Connection error - {error}"
-            )
-            continue
+        except urllib.error.URLError:
+            errors.append(f"{endpoint}: Connection error")
 
         except TimeoutError:
-            errors.append(
-                f"{endpoint}: Request timed out"
-            )
-            continue
+            errors.append(f"{endpoint}: Timeout")
+
+        except json.JSONDecodeError:
+            errors.append(f"{endpoint}: Invalid JSON")
 
     if result is None:
-        raise Exception(
-            "All Overpass servers failed: "
-            + " | ".join(errors)
+        raise RuntimeError(
+            "All OpenStreetMap servers are currently unavailable."
         )
 
-    # ======================================
-    # PROCESS FACILITY DATA
-    # ======================================
-
     facilities = []
+    seen_osm_ids = set()
 
-    for element in result.get("elements", []):
+    for element in result["elements"]:
 
         tags = element.get("tags", {})
 
         if element["type"] == "node":
-
             lat = element.get("lat")
             lon = element.get("lon")
-
         else:
-
             center = element.get("center", {})
-
             lat = center.get("lat")
             lon = center.get("lon")
 
         if lat is None or lon is None:
             continue
 
-        name = tags.get("name")
+        osm_id = f'{element["type"]}/{element["id"]}'
+
+        if osm_id in seen_osm_ids:
+            continue
+
+        seen_osm_ids.add(osm_id)
+
+        name = tags.get("name", "").strip()
 
         if not name:
             name = (
@@ -322,15 +329,10 @@ def fetch_nearby_facilities(latitude, longitude, radius=3000):
             )
 
         facilities.append({
-
-            "osm_id": (
-                f'{element["type"]}/{element["id"]}'
-            ),
-
+            "osm_id": osm_id,
             "name": name,
-
+            "name_ta": tags.get("name:ta", "").strip(),
             "category": get_facility_category(tags),
-
             "facility_type": (
                 tags.get("amenity")
                 or tags.get("shop")
@@ -340,13 +342,10 @@ def fetch_nearby_facilities(latitude, longitude, radius=3000):
                 or tags.get("highway")
                 or "Place"
             ),
-
             "latitude": float(lat),
-
             "longitude": float(lon),
-
-            "address": tags.get("addr:full", "")
-
+            "address": build_address(tags, "en"),
+            "address_ta": build_address(tags, "ta"),
         })
 
     return facilities
